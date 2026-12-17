@@ -349,31 +349,31 @@ button{
 .stage.revealed .pane-answer{pointer-events:auto;}
 .stage.revealed .pane-write{pointer-events:none;}
 
-/* --- 书写面：考卷风（纸张底色、题目区带虚线分隔、页码作卷面角注） --- */
+/* --- 书写面：参照生字录入护眼配色（跟随亮/暗色令牌，题目区虚线分隔 + 页码角注） --- */
 .pane-write{
   gap:14px;align-items:center;justify-content:space-between;
   position:relative;
-  background:linear-gradient(180deg,#fbf7ec, #f7f2e2);
-  border-color:#e3d4ac;
+  background:var(--surface);
+  border-color:var(--line);
 }
 .pane-write .prompt{
   width:100%;text-align:center;
   padding-bottom:11px;
-  border-bottom:2px dashed #d9c694;
+  border-bottom:2px dashed var(--line-2);
   flex:none;
 }
 .pane-write .dict-ref{position:absolute;right:18px;bottom:13px;margin:0;}
 /* 考卷题号：复习页左上角专属标记，录入页没有 —— 一眼分清两页 */
 .q-badge{
   position:absolute;top:13px;left:16px;z-index:2;
-  font-size:12px;font-weight:700;color:#8a6d2f;
+  font-size:12px;font-weight:700;color:var(--primary);
   letter-spacing:.4px;white-space:nowrap;
-  background:rgba(255,255,255,.72);
-  border:1px dashed #d9c694;border-radius:9px;
+  background:var(--primary-l);
+  border:1px dashed var(--line-2);border-radius:9px;
   padding:3px 10px;pointer-events:none;
 }
-/* 考卷田字格用虚线红框 + 浅纸色；录入页保持实线白底，形成视觉差异 */
-.pane-write .tian{border-style:dashed;background:#fffdf5;}
+/* 考卷田字格保留虚线边框以区分录入页，底色统一使用护眼 --paper 确保笔画高对比度 */
+.pane-write .tian{border-style:dashed;background:var(--paper);}
 
 .prompt{width:100%;text-align:center;}
 .pinyin{
@@ -436,6 +436,7 @@ button{
 
 .pad-tools{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;}
 .pad-tools .btn{min-height:44px;}
+.pane-write .pad-tools .btn-ghost{background:var(--surface-2);}
 
 .pad-hint{
   font-size:12px;color:var(--muted);text-align:center;
@@ -531,8 +532,8 @@ button{
   border-radius:6px;padding:2px 6px;margin-left:6px;vertical-align:2px;
 }
 
-/* --- 答案面（卡片背面）：讲评风，稍浅纸色 + 「参考答案」徽章 --- */
-.pane-answer{gap:16px;position:relative;background:#fdfbf3;border-color:#e3d4ac;}
+/* --- 答案面（卡片背面）：与书写面/录入页一致的护眼卡片色 + 「参考答案」徽章 --- */
+.pane-answer{gap:16px;position:relative;background:var(--surface);border-color:var(--line);}
 .ans-badge{
   flex:none;padding:4px 12px;border-radius:999px;
   font-size:11.5px;font-weight:800;letter-spacing:3px;
@@ -543,7 +544,7 @@ button{
    常显还能让正反两面高度一致，翻页时不跳动 */
 .answer-body{display:flex;flex-direction:column;gap:16px;flex:1;min-height:0;}
 
-.answer-top{display:flex;align-items:center;gap:14px;padding-bottom:14px;border-bottom:2px dashed #e0d1a4;}
+.answer-top{display:flex;align-items:center;gap:14px;padding-bottom:14px;border-bottom:2px dashed var(--line-2);}
 .answer-char{
   font-family:var(--font-cn);
   font-size:clamp(38px,6vh,52px);
@@ -1903,7 +1904,7 @@ textarea::-webkit-input-placeholder{opacity:var(--ph-op,.6);}
 .word-modes{display:flex;gap:8px;margin-bottom:10px;}
 .word-cells{display:flex;gap:12px;overflow-x:auto;padding:6px 2px 14px;scroll-snap-type:x proximity;}
 .word-cell{flex:0 0 150px;scroll-snap-align:start;text-align:center;}
-.word-cell canvas{width:150px;height:150px;display:block;touch-action:none;background:linear-gradient(90deg,transparent 49.7%,#d9d0bd 50%,transparent 50.3%),linear-gradient(transparent 49.7%,#d9d0bd 50%,transparent 50.3%),var(--paper);border:1px solid var(--line);border-radius:8px;}
+.word-cell canvas{width:150px;height:150px;display:block;touch-action:none;background:linear-gradient(90deg,transparent 49.7%,var(--line-2) 50%,transparent 50.3%),linear-gradient(transparent 49.7%,var(--line-2) 50%,transparent 50.3%),var(--paper);border:1px solid var(--line);border-radius:8px;}
 .word-cell .mini{margin:6px 3px;}
 .word-mode .pane-write>.tian-wrap,.word-mode .pane-write>.pad-hint,.word-mode .pane-write>.pad-tools{display:none!important;}
 .word-mode .answer-char{font-size:clamp(20px,4vw,34px);overflow-wrap:anywhere;}
@@ -1936,7 +1937,7 @@ textarea::-webkit-input-placeholder{opacity:var(--ph-op,.6);}
 #modalDetail .dh-py{font-size:clamp(24px,4vw,36px);overflow-wrap:anywhere;}
 .word-mode #ansWords,.word-mode .info-label:has(+ #ansWords){display:none;}
 
-.word-cell canvas{width:100%;height:auto;aspect-ratio:1;box-sizing:border-box;background:linear-gradient(90deg,transparent calc(50% - .5px),#d9d0bd calc(50% - .5px),#d9d0bd calc(50% + .5px),transparent calc(50% + .5px)),linear-gradient(transparent calc(50% - .5px),#d9d0bd calc(50% - .5px),#d9d0bd calc(50% + .5px),transparent calc(50% + .5px)),var(--paper);}
+.word-cell canvas{width:100%;height:auto;aspect-ratio:1;box-sizing:border-box;background:linear-gradient(90deg,transparent calc(50% - .5px),var(--line-2) calc(50% - .5px),var(--line-2) calc(50% + .5px),transparent calc(50% + .5px)),linear-gradient(transparent calc(50% - .5px),var(--line-2) calc(50% - .5px),var(--line-2) calc(50% + .5px),transparent calc(50% + .5px)),var(--paper);}
 .word-cell[hidden]{display:none;}
 
 
@@ -10111,14 +10112,15 @@ const Recognizer = (function(){
   function recognize(pad){
     if(!ready || !pad || !pad.strokes || !pad.strokes.length) return null;
 
-    // 1) 清洗：丢弃单点笔、重复点、非法坐标
+    // 1) 清洗并归一化到 HanziLookup 期望的 256×256 坐标系（避免大屏下拐点阈值失准）
+    const sx = 256 / (pad.w || 256), sy = 256 / (pad.h || 256);
     const paths = [];
     for(let i = 0; i < pad.strokes.length; i++){
       const pts = pad.strokes[i].pts;
       if(!pts || pts.length < 2) continue;
       const arr = [];
       for(let j = 0; j < pts.length; j++){
-        const x = pts[j].x, y = pts[j].y;
+        const x = pts[j].x * sx, y = pts[j].y * sy;
         if(!isFinite(x) || !isFinite(y)) continue;
         if(arr.length){
           const last = arr[arr.length - 1];
@@ -10132,7 +10134,7 @@ const Recognizer = (function(){
     if(!paths.length || paths.length > 48) return null;
 
     // 2) 重采样后匹配；太碎或异常则放大步长重试一次
-    const base = Math.max(10, Math.round((pad.w || 320) * 0.05));
+    const base = 13;
     let res = null;
     const tries = [base, Math.round(base * 1.7)];
     for(let t = 0; t < tries.length && !res; t++){
@@ -10181,14 +10183,13 @@ const OcrHWR = (function(){
     'https://cdn.jsdelivr.net/npm/@ibus-qikai/models@0.1.4/assets/PP-OCRv5_rec_mobile_infer.ort',
     'https://fastly.jsdelivr.net/npm/@ibus-qikai/models@0.1.4/assets/PP-OCRv5_rec_mobile_infer.ort'
   ];
-  const ORT_BASE = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/';
-  const ORT_URLS = [
-    ORT_BASE + 'ort.min.js',
-    'https://fastly.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/ort.min.js',
-    'https://unpkg.com/onnxruntime-web@1.22.0/dist/ort.min.js'
+  const ORT_BASES = [
+    'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/',
+    'https://fastly.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/',
+    'https://unpkg.com/onnxruntime-web@1.22.0/dist/'
   ];
 
-  let sess = null, ort = null;
+  let sess = null, ort = null, activeOrtBase = ORT_BASES[0];
   let ready = false, failed = false, building = false;
   let cbs = [], progFn = null, prog = 0;
 
@@ -10206,11 +10207,16 @@ const OcrHWR = (function(){
     return new Promise(function(resolve, reject){
       let i = 0;
       (function next(){
-        if(i >= ORT_URLS.length) return reject(new Error('ort load failed'));
+        if(i >= ORT_BASES.length) return reject(new Error('ort load failed'));
+        const base = ORT_BASES[i++];
         const s = document.createElement('script');
-        s.src = ORT_URLS[i++];
+        s.src = base + 'ort.min.js';
+        s.crossOrigin = 'anonymous';
         s.async = true;
-        s.onload = function(){ window.ort ? resolve(window.ort) : next(); };
+        s.onload = function(){
+          if(window.ort){ activeOrtBase = base; resolve(window.ort); }
+          else next();
+        };
         s.onerror = next;
         document.head.appendChild(s);
       })();
@@ -10243,39 +10249,29 @@ const OcrHWR = (function(){
     });
   }
 
-  /* 创建推理会话：优先让 onnxruntime 把 wasm 推理放进 Web Worker，
-     主线程只负责画笔迹，避免推理期间 pointermove 排队造成卡顿 / 漏笔画。
-     某些浏览器（含 file:// 或 CSP 限制环境）不允许创建 worker，
-     此时自动关掉 proxy 退回主线程推理，保证识别能力不丢。 */
-  function createSession(buf, useProxy){
-    try{ ort.env.wasm.proxy = !!useProxy; }catch(e){}
-    return ort.InferenceSession.create(buf, { executionProviders: ['wasm'] });
-  }
-
+  /* 创建推理会话：单字识别仅在停笔后触发（耗时约数十毫秒），
+     直接走主线程单线程 WASM，避免跨域 proxy Worker 失败后
+     onnxruntime-web 锁定 initializeWebAssembly() 错误导致无法回退的问题。 */
   function init(){
     building = true;
     fire(0.02);
-    let modelBuf = null;
     return loadOrt().then(function(lib){
       ort = lib;
-      ort.env.wasm.wasmPaths = ORT_BASE;
-      // 单线程更稳（iPad Safari 对多线程 wasm 有兼容坑），速度也够用
+      ort.env.wasm.wasmPaths = activeOrtBase;
       try{ ort.env.wasm.numThreads = 1; }catch(e){}
+      try{ ort.env.wasm.proxy = false; }catch(e){}
       fire(0.06);
       return fetchBuf(MODEL_URLS, 0, function(p){ fire(0.06 + p * 0.84); });
     }).then(function(buf){
-      modelBuf = buf;
       fire(0.92);
-      return createSession(modelBuf, true).catch(function(err){
-        if(window.console) console.warn('ORT Worker 不可用，回退主线程推理', err);
-        return createSession(modelBuf, false);
-      });
+      return ort.InferenceSession.create(new Uint8Array(buf), { executionProviders: ['wasm'] });
     }).then(function(s){
       sess = s; ready = true; building = false;
       fire(1); flush(true);
       return true;
     }).catch(function(err){
       failed = true; building = false;
+      window.__ocrErr = String((err && err.message) || err);
       if(window.console) console.warn('OCR 引擎装载失败，降级到手写笔画引擎', err);
       flush(false);
       return false;
@@ -10291,7 +10287,7 @@ const OcrHWR = (function(){
     init();
   }
 
-  /* 把笔迹重绘成白底黑字图，裁到墨迹包围盒，等比缩到高 48 */
+  /* 把笔迹重绘成白底黑字图，保留合理留白和字形比例，缩到高 48 */
   function toTensor(pad){
     const W = 240, H = 240;
     const cv = document.createElement('canvas');
@@ -10300,7 +10296,7 @@ const OcrHWR = (function(){
     g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
     g.strokeStyle = '#000';
     g.lineCap = 'round'; g.lineJoin = 'round';
-    g.lineWidth = Math.max(7, W * 0.06);
+    g.lineWidth = Math.max(7, W * 0.048);
     const sx = W / (pad.w || W), sy = H / (pad.h || H);
     let minX = W, minY = H, maxX = 0, maxY = 0, ink = 0;
     (pad.strokes || []).forEach(function(st){
@@ -10320,20 +10316,27 @@ const OcrHWR = (function(){
       }
       g.stroke();
     });
-    if(!ink || maxX <= minX) return null;
+    if(!ink || (maxX <= minX && maxY <= minY)) return null;
 
-    const pad8 = 8;
-    minX = Math.max(0, minX - pad8); minY = Math.max(0, minY - pad8);
-    maxX = Math.min(W, maxX + pad8); maxY = Math.min(H, maxY + pad8);
-    const bw = maxX - minX, bh = maxY - minY;
-    const rh = 48;
-    const rw = Math.max(16, Math.min(320, Math.round(bw * rh / bh) + 16));
+    const padPx = 14;
+    minX = Math.max(0, minX - padPx); minY = Math.max(0, minY - padPx);
+    maxX = Math.min(W, maxX + padPx); maxY = Math.min(H, maxY + padPx);
+    const bw = Math.max(1, maxX - minX), bh = Math.max(1, maxY - minY);
+    const rh = 48, padY = 4, innerH = rh - padY * 2;
+    // 保持单字自然宽高比，避免扁/窄字被过度拉伸
+    const side = Math.max(bw, bh);
+    const scale = innerH / side;
+    const drawW = Math.max(4, Math.round(bw * scale));
+    const drawH = Math.max(4, Math.round(bh * scale));
+    const rw = Math.max(48, Math.min(320, Math.round(side * scale) + 16));
+    const dx = Math.round((rw - drawW) / 2);
+    const dy = Math.round((rh - drawH) / 2);
 
     const off = document.createElement('canvas');
     off.width = rw; off.height = rh;
     const og = off.getContext('2d');
     og.fillStyle = '#fff'; og.fillRect(0, 0, rw, rh);
-    og.drawImage(cv, minX, minY, bw, bh, 8, 0, rw - 16, rh);
+    og.drawImage(cv, minX, minY, bw, bh, dx, dy, drawW, drawH);
 
     const px = og.getImageData(0, 0, rw, rh).data;
     const data = new Float32Array(3 * rh * rw);
@@ -10349,7 +10352,10 @@ const OcrHWR = (function(){
     if(!ready || !sess || !pad) return Promise.resolve(null);
     const t = toTensor(pad);
     if(!t) return Promise.resolve(null);
-    return sess.run({ x: new ort.Tensor('float32', t.data, t.dims) }).then(function(out){
+    const inName = (sess.inputNames && sess.inputNames[0]) || 'x';
+    const feeds = {};
+    feeds[inName] = new ort.Tensor('float32', t.data, t.dims);
+    return sess.run(feeds).then(function(out){
       const name = sess.outputNames[0];
       const logits = out[name];
       const dims = logits.dims;            // [1, T, C]
